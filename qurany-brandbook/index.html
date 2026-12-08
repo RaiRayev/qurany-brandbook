@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qurany Brand Guidelines</title>
+<meta name="description" content="Qurany brand guidelines: logo, color, typography, imagery, voice and applications.">
+<link rel="icon" href="assets/mark-ink.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#191919; --white:#fff; --pearl:#f4f5f7; --mint:#e7f1f2; --sky:#1fa5ff; --green:#005b5e;
+  --blue:#0098b7; --mist:#d0e7f1; --sand:#d9bc7e; --oud:#714400; --slate:#e6ecf2;
+  --muted:#55575a; --line:rgba(25,25,25,.12); --divider:#292929;
+  --page:#0f0f0f; --r-slide:40px; --r-card:24px;
+  --pad:clamp(20px,6.25vw,120px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--page);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.3}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:24px;padding:14px var(--pad);background:rgba(15,15,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff}
+.nav img{height:22px;width:auto}
+.nav ul{display:flex;gap:22px;list-style:none;margin-left:auto;font-size:15px;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a{text-decoration:none;opacity:.65;white-space:nowrap;transition:opacity .2s}
+.nav a:hover,.nav a.on{opacity:1}
+
+/* slides */
+main{display:flex;flex-direction:column;gap:16px;padding:16px}
+.slide{position:relative;border-radius:var(--r-slide);overflow:hidden;background:#fff;padding:clamp(28px,4.2vw,80px) var(--pad) clamp(28px,4.2vw,80px)}
+.slide-head{display:flex;justify-content:space-between;align-items:center;font-size:20px;color:rgba(25,25,25,.5);margin-bottom:clamp(20px,2.4vw,36px)}
+.slide-head img{height:28px;width:auto}
+.slide-foot{display:flex;justify-content:space-between;font-size:18px;color:rgba(25,25,25,.4);margin-top:clamp(36px,4.5vw,86px)}
+.dark .slide-head,.dark .slide-foot{color:rgba(255,255,255,.5)}
+.dark .slide-foot{color:rgba(255,255,255,.4)}
+h2.title{font-weight:500;font-size:clamp(34px,4.2vw,56px);letter-spacing:-.025em;line-height:1.1;margin-bottom:clamp(28px,3.3vw,62px)}
+.grid{display:grid;gap:clamp(16px,1.8vw,40px)}
+.card{border-radius:var(--r-card);overflow:hidden;position:relative}
+.outlined{border:1px solid var(--line)}
+.muted{color:var(--muted)}
+
+/* cover */
+.cover{min-height:max(560px,min(calc(100svh - 82px),1080px));background:#191919 url(assets/cover.jpg) center/cover;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.75))}
+.cover>*{position:relative}
+.cover .top,.cover .bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;font-size:clamp(16px,1.15vw,22px);color:rgba(255,255,255,.7)}
+.cover .top img{height:clamp(32px,2.3vw,44px);width:auto}
+.cover .bottom{align-items:flex-end}
+.cover h1{font-weight:500;font-size:clamp(64px,7.8vw,150px);line-height:.96;letter-spacing:-.04em;color:#fff}
+
+/* contents */
+.toc{grid-template-columns:repeat(2,1fr);column-gap:60px;row-gap:0}
+.toc a{display:grid;grid-template-columns:80px 1fr;border-top:1px solid var(--line);padding:26px 0 40px;text-decoration:none;transition:background .2s}
+.toc a:hover strong{color:var(--sky)}
+.toc span{font-size:22px;color:rgba(25,25,25,.4);padding-top:6px}
+.toc strong{display:block;font-weight:500;font-size:clamp(30px,2.1vw,40px);letter-spacing:-.02em;transition:color .2s}
+.toc em{font-style:normal;font-size:20px;color:var(--muted);display:block;margin-top:8px}
+
+/* brand idea */
+.idea{background:var(--sky);color:#fff}
+.idea .slide-head{color:rgba(255,255,255,.5)}
+.idea .slide-foot{color:rgba(255,255,255,.4)}
+.idea h2{font-weight:500;font-size:clamp(48px,5.4vw,104px);letter-spacing:-.035em;line-height:1;margin:clamp(40px,8vw,160px) 0 clamp(40px,7.5vw,150px)}
+.idea p{font-size:clamp(20px,1.46vw,28px);line-height:1.45;color:rgba(255,255,255,.75);max-width:900px}
+.words{display:flex;gap:56px;flex-wrap:wrap;margin-top:clamp(40px,6vw,115px);font-weight:500;font-size:clamp(32px,2.3vw,44px);letter-spacing:-.015em}
+
+/* section divider */
+.divider{background:var(--divider);color:#fff;text-align:center;min-height:clamp(420px,42vw,720px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.divider .num{position:absolute;left:var(--pad);top:clamp(28px,4.2vw,80px);font-size:20px;color:rgba(255,255,255,.4)}
+.divider img{height:52px;width:auto;margin-bottom:28px}
+.divider h2{font-weight:600;font-size:clamp(60px,5vw,96px);letter-spacing:-.02em;line-height:1.1}
+.divider p{font-size:clamp(24px,1.9vw,36px);color:rgba(255,255,255,.8);margin-top:14px}
+
+/* logo */
+.two{grid-template-columns:1fr 1fr}
+.panel{background:var(--pearl);border-radius:var(--r-card);aspect-ratio:820/560;display:grid;place-items:center}
+.cap{display:flex;gap:24px;margin-top:28px;align-items:baseline;flex-wrap:wrap}
+.cap b{font-weight:500;font-size:24px;min-width:76px}
+.cap span{font-size:22px;color:var(--muted)}
+.clear{grid-template-columns:minmax(0,1060fr) minmax(0,540fr);column-gap:clamp(24px,4vw,80px)}
+.cs-panel{background:var(--pearl);border-radius:var(--r-card);aspect-ratio:1060/640;display:grid;place-items:center;position:relative}
+.cs-box{position:relative;padding:clamp(28px,4.7%,50px);border:1.5px dashed var(--sky);background:rgba(31,165,255,.06)}
+.cs-box img{width:clamp(150px,21vw,402px);height:auto}
+.cs-box i{position:absolute;width:clamp(28px,4.7%,50px);aspect-ratio:1;background:rgba(31,165,255,.14);color:var(--sky);font:500 18px/1 "Instrument Sans",system-ui,sans-serif;font-style:normal;display:grid;place-items:center}
+.cs-box i:nth-of-type(1){left:0;top:0}.cs-box i:nth-of-type(2){right:0;top:0}.cs-box i:nth-of-type(3){left:0;bottom:0}.cs-box i:nth-of-type(4){right:0;bottom:0}
+.cs-panel p{position:absolute;left:40px;bottom:36px;font-size:20px;color:var(--muted)}
+.minsize h3{font-weight:500;font-size:28px;margin-top:10px}
+.minsize>p{font-size:22px;line-height:1.4;color:var(--muted);margin:12px 0 72px}
+.mini{border:1px solid var(--line);border-radius:var(--r-card);padding:clamp(28px,3vw,59px) clamp(24px,2vw,39px) clamp(24px,2.4vw,46px);margin-bottom:30px}
+.mini .row{display:flex;gap:44px;margin-top:46px;font-size:20px}
+.mini .row b{font-weight:500;min-width:96px}
+.versions{grid-template-columns:1fr 1fr}
+.ver{aspect-ratio:820/310;display:grid;place-items:center}
+.ver img{width:31.4%;height:auto;position:relative}
+.ver small{position:absolute;left:28px;bottom:22px;font-size:18px;color:rgba(255,255,255,.6)}
+.ver.photo{background:#191919 url(assets/img-bromo.jpg) center/cover}
+.ver.photo::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.ver.photo small{z-index:1}
+.misuse{grid-template-columns:repeat(3,1fr)}
+.dont{background:var(--mint);aspect-ratio:540/310;display:grid;place-items:center}
+.dont img{width:38.7%;height:auto}
+.dont .stretch{width:52%}
+.dont .rotate{transform:rotate(14deg)}
+.dont .shadow{width:42%}
+.dont small{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:12px;font-size:18px}
+.dont small::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--ink) linear-gradient(#fff,#fff) center/12px 2px no-repeat}
+
+/* color */
+.core{grid-template-columns:repeat(4,1fr);gap:24px}
+.sw{aspect-ratio:402/380;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;border:0;text-align:left;font:inherit;color:inherit}
+.sw b{font-weight:500;font-size:clamp(24px,1.6vw,30px);letter-spacing:-.01em}
+.sw code{font:400 20px "Instrument Sans",system-ui,sans-serif;opacity:.7;margin:10px 0 20px}
+.sw span{font-size:18px;opacity:.7}
+.sw.light{color:var(--ink)} .sw.dark{color:#fff}
+.sup-label{font-size:20px;color:rgba(25,25,25,.5);margin:40px 0 16px}
+.support{grid-template-columns:repeat(5,1fr);gap:24px}
+.sw.small{aspect-ratio:auto;min-height:120px;padding:22px 24px;justify-content:flex-start;border-radius:20px}
+.sw.small b{font-size:22px}
+.sw.small code{font-size:16px;margin:14px 0 0;opacity:.75}
+.note{font-size:20px;color:var(--muted);margin-top:30px}
+.sw .copied{position:absolute;top:20px;right:22px;font-size:14px;opacity:0;transition:opacity .2s}
+.sw.done .copied{opacity:.8}
+
+/* type */
+.faces{grid-template-columns:1fr 1fr}
+.face{min-height:620px;padding:24px 48px 48px;display:flex;flex-direction:column}
+.face .aa{font-weight:500;font-size:clamp(160px,13.5vw,260px);letter-spacing:-.04em;line-height:1.2}
+.face .ar{font-family:"Amiri Quran",serif;font-size:clamp(80px,6.25vw,120px);direction:rtl;text-align:right;line-height:2;margin-top:12px}
+.face h3{font-weight:500;font-size:36px;letter-spacing:-.015em;margin-top:auto}
+.face p{font-size:20px;line-height:1.4;margin-top:12px}
+.face .abc{font-size:22px;line-height:1.5;color:rgba(25,25,25,.7);margin-top:42px;word-break:break-all}
+.face .serif{font-family:"Instrument Serif",serif;font-style:italic;font-size:26px;line-height:1.3;color:rgba(255,255,255,.9);margin-top:40px}
+.scale{border-top:1px solid var(--line)}
+.scale>div{display:grid;grid-template-columns:400px 1fr;gap:0;border-bottom:1px solid var(--line);padding:16px 0;align-items:center}
+.scale dt{font-size:20px} .scale dt small{display:block;font-size:15px;color:var(--muted);margin-top:4px}
+.scale dd{font-weight:500;letter-spacing:-.02em}
+
+/* imagery */
+.imagery{grid-template-columns:minmax(0,460fr) minmax(0,1180fr);column-gap:60px}
+.principles>div{border-top:1px solid var(--line);padding:24px 0 72px}
+.principles h3,.voice h3{font-weight:500;font-size:28px;letter-spacing:-.01em}
+.principles p{font-size:20px;line-height:1.45;color:var(--muted);margin-top:12px;max-width:440px}
+.photos{display:grid;grid-template-columns:540fr 290fr 290fr;grid-template-rows:1fr 1fr;gap:20px;height:clamp(420px,32vw,620px)}
+.photos .card{min-height:0}
+.photos img{width:100%;height:100%;object-fit:cover}
+.photos .big{grid-row:span 2}
+.photos .big::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.6)}
+
+/* voice */
+.three{grid-template-columns:repeat(3,1fr);gap:24px}
+.tone{background:var(--slate);padding:40px;min-height:280px}
+.tone h3{font-size:40px;letter-spacing:-.015em}
+.tone p{font-size:22px;line-height:1.45;color:var(--muted);margin-top:22px;max-width:440px}
+.saydont{grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.say{padding:36px 40px;min-height:300px}
+.say small{font-size:20px}
+.say p{font-weight:500;font-size:clamp(26px,1.9vw,36px);line-height:1.25;letter-spacing:-.01em;margin-top:22px;max-width:740px}
+
+/* applications */
+.apps{background:var(--mint)}
+.appgrid{grid-template-columns:minmax(0,1060fr) minmax(0,580fr);gap:40px;align-items:start}
+.landing{aspect-ratio:1060/607;overflow-y:auto;background:#fff;border-radius:var(--r-card);box-shadow:0 30px 60px -30px rgba(0,0,0,.25);scrollbar-width:thin}
+.landing img{width:100%}
+.promo{display:grid;gap:24px}
+.promo .card{aspect-ratio:16/9}
+.promo img{width:100%;height:100%;object-fit:cover}
+.hint{font-size:15px;color:var(--muted);margin-top:14px}
+
+/* closing */
+.closing{background:#191919 url(assets/img-mosque.jpg) center/cover;color:#fff;text-align:center;min-height:max(520px,min(100svh,1080px));display:flex;flex-direction:column;align-items:center;justify-content:center}
+.closing::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.78)}
+.closing>*{position:relative}
+.closing img{width:clamp(220px,18.4vw,354px);height:auto}
+.closing p{font-size:clamp(22px,1.7vw,32px);color:rgba(255,255,255,.8);margin-top:52px}
+.closing small{position:absolute;bottom:clamp(28px,4.2vw,80px);font-size:20px;color:rgba(255,255,255,.5)}
+
+/* responsive */
+@media (max-width:1100px){
+  .clear,.imagery,.appgrid{grid-template-columns:1fr}
+  .core{grid-template-columns:1fr 1fr}
+  .support{grid-template-columns:repeat(3,1fr)}
+  .misuse{grid-template-columns:1fr 1fr}
+  .scale>div{grid-template-columns:240px 1fr}
+  .minsize>p{margin-bottom:28px}
+}
+@media (max-width:720px){
+  :root{--r-slide:24px;--r-card:18px}
+  main{padding:8px;gap:8px}
+  .nav ul{display:none}
+  .toc,.two,.versions,.faces,.three,.saydont,.misuse{grid-template-columns:1fr}
+  .support{grid-template-columns:1fr 1fr}
+  .toc a{grid-template-columns:56px 1fr}
+  .scale>div{grid-template-columns:1fr;gap:8px}
+  .photos{grid-template-columns:1fr 1fr;grid-template-rows:240px 160px 160px;height:auto}
+  .photos .big{grid-column:span 2;grid-row:auto}
+  .face{min-height:0;padding:24px}
+  .face h3{margin-top:24px}
+  .cap{gap:8px}
+  .words{gap:28px}
+  .slide-head{font-size:16px} .slide-foot{font-size:14px}
+  .mini .row{gap:20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#top" style="opacity:1"><img src="assets/lockup-white.svg" alt="Qurany"></a>
+  <ul>
+    <li><a href="#logo">Logo</a></li>
+    <li><a href="#color">Color</a></li>
+    <li><a href="#typography">Typography</a></li>
+    <li><a href="#imagery">Imagery</a></li>
+    <li><a href="#voice">Voice</a></li>
+    <li><a href="#applications">Applications</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- 00 Cover -->
+<section class="slide cover" id="top">
+  <div class="top"><img src="assets/lockup-white.svg" alt="Qurany"><span>Version 1.0 · December 2026</span></div>
+  <div class="bottom"><h1>Brand<br>Guidelines</h1><span>Read the Quran with calm.</span></div>
+</section>
+
+<!-- 01 Contents -->
+<section class="slide">
+  <div class="slide-head"><span>Contents</span><img src="assets/mark-ink.svg" alt=""></div>
+  <h2 class="title" style="font-size:clamp(48px,4.8vw,88px);margin:clamp(20px,4vw,80px) 0 clamp(40px,5.5vw,100px)">Contents</h2>
+  <div class="grid toc">
+    <a href="#logo"><span>01</span><div><strong>Logo</strong><em>Mark, lockup, clear space, misuse</em></div></a>
+    <a href="#color"><span>02</span><div><strong>Color</strong><em>Core palette and proportions</em></div></a>
+    <a href="#typography"><span>03</span><div><strong>Typography</strong><em>Instrument Sans and Amiri Quran</em></div></a>
+    <a href="#imagery"><span>04</span><div><strong>Imagery</strong><em>Light, nature, quiet places</em></div></a>
+    <a href="#voice"><span>05</span><div><strong>Voice</strong><em>How Qurany speaks</em></div></a>
+    <a href="#applications"><span>06</span><div><strong>Applications</strong><em>Product, web and promo</em></div></a>
+  </div>
+  <div class="slide-foot"><span>Qurany · Brand Guidelines</span><span>02</span></div>
+</section>
+
+<!-- 02 Brand idea -->
+<section class="slide idea">
+  <div class="slide-head"><span>Brand idea</span><img src="assets/mark-white.svg" alt=""></div>
+  <h2>Read the Quran with calm.</h2>
+  <p>Qurany is a quiet place to read, listen and reflect. No noise, no pressure — just the words, beautifully set, and a single tap to share the ayah that moves you.</p>
+  <div class="words"><span>Read</span><span style="opacity:.75">Love</span><span style="opacity:.55">Feel</span><span>Thrive</span></div>
+  <div class="slide-foot"><span>Qurany · Brand Guidelines</span><span>03</span></div>
+</section>
+
+<!-- 03 Section Logo -->
+<section class="slide divider" id="logo">
+  <span class="num">01</span>
+  <img src="assets/mark-white.svg" alt="">
+  <h2>Logo</h2><p>Mark and lockup</p>
+</section>
+
+<!-- 04 Mark and lockup -->
+<section class="slide">
+  <div class="slide-head"><span>01 · Logo</span><img src="assets/mark-ink.svg" alt=""></div>
+  <h2 class="title">Mark and lockup</h2>
+  <div class="grid two">
+    <div><div class="panel"><img src="assets/mark-ink.svg" alt="Qurany mark" style="width:26.5%"></div>
+      <div class="cap"><b>Mark</b><span>App icon, favicon, avatars and anything under 24 px.</span></div></div>
+    <div><div class="panel"><img src="assets/lockup-ink.svg" alt="Qurany lockup" style="width:47%"></div>
+      <div class="cap"><b>Lockup</b><span>The primary sign: site, docs, print and promo.</span></div></div>
+  </div>
+  <div class="slide-foot"><span>Qurany · Brand Guidelines</span><span>05</span></div>
+</section>
+
+<!-- 05 Clear space -->
+<section class="slide">
+  <div class="slide-head"><span>01 · Logo</span><img src="assets/mark-ink.svg" alt=""></div>
+  <h2 class="title">Clear space and minimum size</h2>
+  <div class="grid clear">
+    <div class="cs-panel">
+      <div class="cs-box"><img src="assets/lockup-ink.svg" alt="Qurany lockup with clear space"><i>x</i><i>x</i><i>x</i><i>x</i></div>
+      <p>x = ½ of the mark height</p>
+    </div>
+    <div class="minsize">
+      <h3>Minimum size</h3>
+      <p>Below these sizes the counters of the Q close up.</p>
+      <div class="mini"><img src="assets/lockup-ink.svg" alt="" style="height:24px;width:auto"><div class="row"><b>Lockup</b><span class="muted">24 px · 8 mm</span></div></div>
+      <div class="mini"><img src="assets/mark-ink.svg" alt="" style="height:16px;width:auto"><div class="row"><b>Mark</b><span class="muted">16 px · 5 mm</span></div></div>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Qurany · Brand Guidelines</span><span>06</span></div>
+</section>
+
+<!-- 06 Color versions -->
+<section class="slide">
+  <div class="slide-head"><span>01 · Logo</span><img src="assets/mark-ink.svg" alt=""></div>
+  <h2 class="title">On light, dark and photo</h2>
+  <div class="grid versions" style="gap:30px 40px">
+    <div class="card ver outlined" style="background:#fff"><img src="assets/lockup-ink.svg" alt="Ink on White"><small style="color:rgba(25,25,25,.6)">Ink on White</small></div>
+    <div class="card ver" style="background:var(--ink)"><img src="assets/lockup-white.svg" alt="White on Ink"><small>White on Ink</small></div>
+    <div class="card ver" style="background:var(--sky)"><img src="assets/lockup-white.svg" alt="White on Green"><small>White on Green</small></div>
+    <div class="card ver photo"><img src="assets/lockup-white.svg" alt="White on photo"><small>White on photo</small></div>
+  </div>
+  <div class="slide-foot"><span>Qurany · Brand Guidelines</span><span>07</span></div>
+</section>
+
+<!-- 07 Misuse -->
+<section class="slide">
+  <div class="slide-head"><span>01 · Logo</span><img src="assets/mark-ink.svg" alt=""></div>
+  <h2 class="title">Please don’t</h2>
+  <div class="grid misuse" style="gap:30px 40px">
+    <div class="card dont"><img class="stretch" src="assets/misuse-stretch.svg" alt=""><small>Stretch or squeeze</small></div>
+    <div class="card dont"><img class="rotate" src="assets/lockup-ink.svg" alt=""><small>Rotate</small></div>
+    <div class="card dont"><img src="assets/misuse-recolor.svg" alt=""><small>Recolor parts</small></div>
+    <div class="card dont"><img class="shadow" src="assets/misuse-shadow.svg" alt=""><small>Add shadows or effects</small></div>
+    <div class="card dont"><img src="assets/misuse-lowcontrast.svg" alt=""><small>Use low contrast</small></div>
+    <div class="card dont"><img src="assets/misuse-outline.svg" alt=""><small>Outline</small></div>
+  </div>
+  <div class="slide-foot"><span>Qurany · Brand Guidelines</span><span>08</span></div>
+</section>
+
+<!-- 08 Section Color -->
+<section class="slide divider" id="color">
+  <span class="num">02</span>
+  <img src="assets/mark-white.svg" alt="">
+  <h2>Color</h2><p>Core palette</p>
+</section>
+
+<!-- 09 Core palette -->
+<section class="slide">
+  <div class="slide-head"><span>02 · Color</span><img src="assets/mark-ink.svg" alt=""></div>
+  <h2 class="title">Four colors do most of the work</h2>
+  <div class="grid core">
+    <button class="card sw dark" style="background:#191919"><span class="copied">Copied</span><b>Qurany Ink</b><code>#191919</code><span>Text, icons and dark surfaces</span></button>
+    <button class="card sw light outlined" style="background:#fff"><span class="copied">Copied</span><b>Qurany White</b><code>#FFFFFF</code><span>The main background</span></button>
+    <button class="card sw light" style="background:#f4f5f7"><span class="copied">Copied</span><b>Qurany Pearl</b><code>#E7F1F2</code><span>Second surface, depth for cards</span></button>
+    <button class="card sw dark" style="background:#1fa5ff"><span class="copied">Copied</span><b>Qurany Sky</b><code>#005B5E</code><span>Icons, accents and banners</span></button>
+  </div>
+  <p class="sup-label">Supporting</p>
+  <div class="grid support">
+    <button class="card sw small dark" style="background:#0098b7"><span class="copied">Copied</span><b>Qurany Blue</b><code>#0098B7</code><span style="font-size:16px;margin-top:4px">Links, players</span></button>
+    <button class="card sw small dark" style="background:#005b5e"><span class="copied">Copied</span><b>Qurany Green</b><code>#005B5E</code><span style="font-size:16px;margin-top:4px">Icons, accents and banners</span></button>
+    <button class="card sw small light" style="background:#d0e7f1"><span class="copied">Copied</span><b>Qurany Mist</b><code>#D0E7F1</code><span style="font-size:16px;margin-top:4px">Calm surfaces</span></button>
+    <button class="card sw small light" style="background:#d9bc7e"><span class="copied">Copied</span><b>Qurany Sand</b><code>#D9BC7E</code><span style="font-size:16px;margin-top:4px">Premium, achievements</span></button>
+    <button class="card sw small dark" style="background:#714400"><span class="copied">Copied</span><b>Qurany Oud</b><code>#714400</code><span style="font-size:16px;margin-top:4px">Text on Sand</span></button>
+  </div>
+  <p class="note">Full palette, Calm and gradients live on the Color page. <span style="opacity:.7">Click a swatch to copy its hex.</span></p>
+  <div class="slide-foot"><span>Qurany · Brand Guidelines</span><span>10</span></div>
+</section>
+
+<!-- 10 Section Typography -->
+<section class="slide divider" id="typography">
+  <span class="num">03</span>
+  <img src="assets/mark-white.svg" alt="">
+  <h2>Typography</h2><p>Instrument Sans and Amiri Quran</p>
+</section>
+
+<!-- 11 Typefaces -->
+<section class="slide">
+  <div class="slide-head"><span>03 · Typography</span><img src="assets/mark-ink.svg" alt=""></div>
+  <h2 class="title">Two voices: interface and revelation</h2>
+  <div class="grid faces">
+    <div class="card face" style="background:var(--mint)">
+      <div class="aa">Aa</div>
+      <h3>Instrument Sans</h3>
+      <p class="muted">Interface, headlines and body. Regular · Medium · SemiBold.</p>
+      <p class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</p>
+    </div>
+    <div class="card face" style="background:var(--green);color:#fff">
+      <div class="ar" lang="ar">بِسْمِ ٱللَّهِ</div>
+      <h3>Amiri Quran</h3>
+      <p style="color:rgba(255,255,255,.75)">For the Arabic text of the Quran only. Never set an ayah in a Latin font or with faux bold.</p>
+      <p class="serif">Quotes may use Instrument Serif Italic —<br>sparingly, for calm moments.</p>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Qurany · Brand Guidelines</span><span>12</span></div>
+</section>
+
+<!-- 12 Type scale -->
+<section class="slide">
+  <div class="slide-head"><span>03 · Typography</span><img src="assets/mark-ink.svg" alt=""></div>
+  <h2 class="title">Type scale</h2>
+  <dl class="scale">
+    <div><dt>Display<small>96 / 100% · Medium · −3%</small></dt><dd style="font-size:clamp(44px,5vw,96px);line-height:1;letter-spacing:-.03em">Read with calm</dd></div>
+    <div><dt>Heading<small>56 / 110% · Medium · −2.5%</small></dt><dd style="font-size:clamp(32px,2.9vw,56px);line-height:1.1;letter-spacing:-.025em">Share the ayah that moves you</dd></div>
+    <div><dt>Title<small>32 / 120% · Medium</small></dt><dd style="font-size:clamp(24px,1.7vw,32px);line-height:1.2;letter-spacing:0">Al-Fatihah · The Opening</dd></div>
+    <div><dt>Body<small>20 / 150% · Regular</small></dt><dd style="font-size:20px;line-height:1.5;font-weight:400;letter-spacing:0">A clean, distraction-free reader with translation, transliteration and tafsir.</dd></div>
+    <div><dt>Caption<small>15 / 140% · Regular</small></dt><dd style="font-size:15px;line-height:1.4;font-weight:400;letter-spacing:0">1:2 · Listen · 0:12</dd></div>
+    <div><dt>Arabic<small>40 / 160% · Amiri Quran</small></dt><dd lang="ar" dir="rtl" style="font-family:'Amiri Quran',serif;font-size:40px;line-height:1.6;font-weight:400;letter-spacing:0;text-align:left">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</dd></div>
+  </dl>
+  <div class="slide-foot"><span>Qurany · Brand Guidelines</span><span>13</span></div>
+</section>
+
+<!-- 13 Section Imagery -->
+<section class="slide divider" id="imagery">
+  <span class="num">04</span>
+  <img src="assets/mark-white.svg" alt="">
+  <h2>Imagery</h2><p>Light, nature, quiet places</p>
+</section>
+
+<!-- 14 Imagery principles -->
+<section class="slide">
+  <div class="slide-head"><span>04 · Imagery</span><img src="assets/mark-ink.svg" alt=""></div>
+  <h2 class="title">Quiet light, open space</h2>
+  <div class="grid imagery">
+    <div class="principles">
+      <div><h3>Natural light</h3><p>Dawn, dusk and soft daylight. Wide horizons, mountains, sacred places.</p></div>
+      <div><h3>A calm overlay</h3><p>A 40–60% black overlay under a white logo or headline.</p></div>
+      <div><h3>No noise</h3><p>No close-up faces, staged smiles or stock clichés. Let the place speak.</p></div>
+    </div>
+    <div class="photos">
+      <div class="card big"><img src="assets/img-mosque.jpg" alt="Prayer in a sunlit mosque" loading="lazy"></div>
+      <div class="card"><img src="assets/img-kaaba.jpg" alt="Kiswah of the Kaaba" loading="lazy"></div>
+      <div class="card"><img src="assets/cover.jpg" alt="Misty highland valley at sunset" loading="lazy"></div>
+      <div class="card"><img src="assets/img-bromo.jpg" alt="Volcanic landscape at dawn" loading="lazy"></div>
+      <div class="card"><img src="assets/img-terraces.jpg" alt="Green rice terraces" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Qurany · Brand Guidelines</span><span>15</span></div>
+</section>
+
+<!-- 15 Section Voice -->
+<section class="slide divider" id="voice">
+  <span class="num">05</span>
+  <img src="assets/mark-white.svg" alt="">
+  <h2>Voice</h2><p>How Qurany speaks</p>
+</section>
+
+<!-- 16 Voice principles -->
+<section class="slide voice">
+  <div class="slide-head"><span>05 · Voice</span><img src="assets/mark-ink.svg" alt=""></div>
+  <h2 class="title">Calm, clear, warm</h2>
+  <div class="grid three">
+    <div class="card tone"><h3>Calm</h3><p>We never rush or pressure. No streak panic, no red alerts.</p></div>
+    <div class="card tone"><h3>Clear</h3><p>Short sentences, plain words. One idea per screen.</p></div>
+    <div class="card tone"><h3>Warm</h3><p>We speak like a kind friend at the masjid, not a coach.</p></div>
+  </div>
+  <div class="grid saydont">
+    <div class="card say" style="background:var(--green);color:#fff"><small style="color:rgba(255,255,255,.6)">Say</small><p>Take a breath. Al-Kahf is waiting where you left off.</p></div>
+    <div class="card say outlined"><small style="color:rgba(25,25,25,.5)">Don’t say</small><p style="color:rgba(25,25,25,.45)">Don’t lose your 12-day streak! Read NOW!!!</p></div>
+  </div>
+  <div class="slide-foot"><span>Qurany · Brand Guidelines</span><span>17</span></div>
+</section>
+
+<!-- 17 Section Applications -->
+<section class="slide divider" id="applications">
+  <span class="num">06</span>
+  <img src="assets/mark-white.svg" alt="">
+  <h2>Applications</h2><p>Product, web and promo</p>
+</section>
+
+<!-- 18 Web and promo -->
+<section class="slide apps">
+  <div class="slide-head"><span>06 · Applications</span><img src="assets/mark-ink.svg" alt=""></div>
+  <h2 class="title">One calm system everywhere</h2>
+  <div class="grid appgrid">
+    <div><div class="landing"><img src="assets/app-landing.jpg" alt="Qurany landing page, desktop"></div><p class="hint">Scroll inside the frame to see the full landing page.</p></div>
+    <div class="promo">
+      <div class="card"><img src="assets/app-slide1.jpg" alt="Promo slide with Qurany logo over a volcanic landscape" loading="lazy"></div>
+      <div class="card"><img src="assets/app-slide2.jpg" alt="Promo slide: Read, Love, Feel, Thrive" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Qurany · Brand Guidelines</span><span>19</span></div>
+</section>
+
+<!-- 19 Closing -->
+<section class="slide closing">
+  <img src="assets/lockup-white.svg" alt="Qurany">
+  <p>Read · Love · Feel · Thrive</p>
+  <small>qurany.app</small>
+</section>
+
+</main>
+
+<script>
+document.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{
+  const hex=b.querySelector('code').textContent.trim();
+  try{navigator.clipboard.writeText(hex)}catch(e){}
+  b.classList.add('done');setTimeout(()=>b.classList.remove('done'),1200);
+}));
+const links=[...document.querySelectorAll('.nav ul a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.divider[id]').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
